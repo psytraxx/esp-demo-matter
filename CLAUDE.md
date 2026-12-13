@@ -43,29 +43,10 @@ idf.py build
 idf.py flash monitor
 ```
 
-## Code Organisation
+`main/chip_project_config.h` holds a pairing code that is deliberately different from the sibling's, so both can sit on one fabric.
 
-| File | Purpose |
-|------|---------|
-| `main/app_config.h` | Node label and factory-reset hold time |
-| `main/board_pins.h` | GPIO pin assignments (LED, button) |
-| `main/matter_setup.cpp` / `.h` | Endpoint creation, XY→RGB and mireds→RGB translation, light-state restore, commissioning event handler, pairing-code printing |
-| `main/status_led.cpp` / `.h` | WS2812 RMT driver; `status_led_set_rgb()` sets a color immediately, `status_led_fade_rgb()` transitions to it, `status_led_set()` for fixed boot/commissioning/error states |
-| `main/button.cpp` / `.h` | Interrupt-driven BOOT button (adapted from the sibling project; its light-sleep wake source was dropped along with ICD) |
-| `main/app_main.cpp` | `app_main()` entry point, boot/commissioning sequence |
-| `main/chip_project_config.h` | Per-build pairing code (discriminator/passcode/verifier) — distinct from the sibling project so both can be commissioned on the same fabric |
-
-## Changelog — Always Update
-
-Every change to this project gets an entry in `CHANGELOG.md`, in the same
-commit as the change itself. Entries are grouped by date, newest first, under
-`### Added` / `### Changed` / `### Fixed` headings.
-
-Write entries for someone using the device, not someone reading the diff:
-describe the behaviour that changed and why it mattered, in plain language,
-without file or function names. Compare the existing entries for the tone —
-"the light now resumes its last colour after a power cycle", not "call
-`apply_light_state()` after `esp_matter::start()`".
+## Changelog
+In the same commit as the change: dated sections, newest first, `### Added/Changed/Fixed`.
 
 ## Platform Quirks — Do Not Break
 
